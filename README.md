@@ -1,95 +1,91 @@
 
-# 🌱 Crop Recommendation & Prediction System
+# AgriYield: Crop Yield Forecasting System
 
 ## Overview
 
-This project uses machine learning to recommend the optimal crop to plant based on specific soil and environmental conditions. By analyzing key agricultural metrics—such as soil nutrients, temperature, and rainfall—this tool aims to help farmers and agricultural stakeholders make data-driven decisions, maximize yield, and reduce the risk of crop failure.
+* AgriYield (also referred to as SmartYield) is a machine learning-based regression system designed for field-level crop yield forecasting across agricultural zones in India.
+
+
+* The system predicts crop yield in Quintals per Hectare (q/ha).
+
+
+* It integrates satellite-derived vegetation indices, primarily the Normalized Difference Vegetation Index (NDVI), with ground-level environmental sensor data.
+
+
 
 ---
 
-## 📊 Dataset
+## Dataset & Features
 
-The model is trained on `[mention your dataset source, e.g., the Crop Recommendation Dataset from Kaggle]`, which contains `[number]` of records across `[number]` different crop classes (e.g., rice, maize, chickpea, coffee).
+* The dataset was sourced from Kaggle and contains approximately 1,625 records.
 
-**Input Features:**
 
-* **Nitrogen (N):** Ratio of Nitrogen content in soil.
-* **Phosphorus (P):** Ratio of Phosphorus content in soil.
-* **Potassium (K):** Ratio of Potassium content in soil.
-* **Temperature:** Average temperature in degrees Celsius.
-* **Humidity:** Relative humidity in percentage.
-* **pH:** Soil pH value.
-* **Rainfall:** Total rainfall in mm.
+* It represents diverse agricultural zones across India and captures data for 30 different crop types.
 
----
 
-## 🛠️ Tech Stack
+* Key features retained for the final model include NDVI, rainfall, soil_moisture, and crop_type.
 
-* **Language:** Python
-* **Data Processing:** Pandas, NumPy
-* **Machine Learning:** Scikit-learn `[, XGBoost, LightGBM]`
-* **Data Visualization:** Matplotlib, Seaborn
-* **Deployment/App Interface:** `[Streamlit / Flask / FastAPI - remove if not applicable]`
+
+* Temperature, NDWI, GNDVI, and SAVI were removed during the preprocessing and exploratory data analysis phases due to redundancy or lack of correlation with the target variable.
+
+
 
 ---
 
-## 🧠 Methodology Pipeline
+## Methodology
 
-### 1. Data Preprocessing & EDA
+### 1. Data Preprocessing
 
-* Checked for missing values and outliers to ensure data integrity.
-* Conducted Exploratory Data Analysis (EDA) to find correlations between soil nutrients and specific crops.
-* Visualized the distribution of environmental factors (like rainfall and temperature) across different crop categories.
+* Used an Isolation Forest algorithm to detect outliers in continuous sensor features.
 
-### 2. Model Building
 
-Multiple classification algorithms were tested to find the best fit for predicting the target crop:
+* Conducted Variance Inflation Factor (VIF) analysis to check for multicollinearity.
 
-* Logistic Regression
-* Decision Trees
-* Random Forest Classifier
-* `[Support Vector Machines (SVM)]`
-* `[Gradient Boosting / XGBoost]`
 
-### 3. Evaluation & Results
+* Data was divided using an 80-20 stratified split to preserve the proportional representation of crop types in the training and testing sets.
 
-Models were evaluated based on **Accuracy**, **Precision**, **Recall**, and **F1-Score**.
 
-* **Top Performing Model:** `[Random Forest Classifier]` achieved the highest accuracy of `[99.2%]` on the test set.
-* **Key Insight:** Features like `[Rainfall and Humidity]` were identified as the strongest predictors for crop viability in the dataset.
 
----
+### 2. Exploratory Data Analysis (EDA)
 
-## 🚀 How to Run Locally
+* Employed the Shapiro-Wilk test, which confirmed all continuous features follow non-parametric distributions.
 
-**1. Clone the repository:**
 
-```bash
-git clone https://github.com/[your-username]/[your-repo-name].git
-cd [your-repo-name]
+* Factor Analysis of Mixed Data (FAMD) and K-Means clustering were used to analyze the underlying data structure.
 
-```
 
-**2. Install dependencies:**
 
-```bash
-pip install -r requirements.txt
+### 3. Modeling
 
-```
+* The project developed and evaluated several regression models, including Lasso, Ridge, Elastic Net, Decision Trees, Random Forest, XGBoost, and CatBoost.
 
-**3. Run the application (If applicable):**
 
-```bash
-[streamlit run app.py] OR [python main.py]
+* Baseline and tuned versions of ensemble models were tested using optimization techniques like Bayesian hyperparameter tuning.
 
-```
+
 
 ---
 
-## 🔮 Future Scope
+## Key Findings
 
-* Integrate a live weather API to fetch real-time temperature and rainfall data.
-* Add a feature to recommend fertilizers based on the predicted crop and current soil NPK values.
-* Expand the dataset to include regional soil types and geographical data.
+* CatBoost emerged as the best-performing model, achieving a Test R-squared of 0.9351 and a Test MAPE of 0.0259.
+
+
+* Rainfall was identified as the single most influential predictor of crop yield, followed by NDVI.
+
+
+* The CatBoost model natively handled the crop type as a categorical variable, which simplified the process and improved model interpretability.
+
+
 
 ---
+
+## Deployment
+
+* The project includes an interactive website where agricultural stakeholders can receive automated yield estimates.
+
+
+* Users can manually input field data such as rainfall, soil moisture, and crop type.
+
+
+* For vegetation health, users can either manually input an NDVI value or upload satellite images to calculate the metric directly on the platform.
